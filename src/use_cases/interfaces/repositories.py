@@ -1,0 +1,126 @@
+"""Repository interfaces for data persistence."""
+from abc import ABC, abstractmethod
+from datetime import datetime
+from typing import Any, Optional
+
+from src.domain.entities.backtest import BacktestResult
+from src.domain.entities.config import ExchangeConfig, TradingConfig
+from src.domain.entities.market_data import CurrencyPair, OHLCV, OrderBook, Tick
+from src.domain.entities.order import Order
+from src.domain.entities.portfolio import (
+    PnLRecord,
+    Portfolio,
+    PortfolioSnapshot,
+    Position,
+    SnapshotPeriod,
+)
+from src.domain.entities.risk import RiskRule
+from src.domain.value_objects.timeframe import Timeframe
+
+
+class MarketDataRepository(ABC):
+    @abstractmethod
+    async def save_tick(self, tick: Tick) -> None: ...
+    @abstractmethod
+    async def save_ohlcv(self, ohlcv: OHLCV) -> None: ...
+    @abstractmethod
+    async def save_orderbook(self, orderbook: OrderBook) -> None: ...
+    @abstractmethod
+    async def get_ohlcv(self, pair: CurrencyPair, timeframe: Timeframe, start: datetime, end: datetime) -> list[OHLCV]: ...
+    @abstractmethod
+    async def get_latest_tick(self, pair: CurrencyPair) -> Optional[Tick]: ...
+    @abstractmethod
+    async def get_ticks(self, pair: CurrencyPair, start: datetime, end: datetime) -> list[Tick]: ...
+
+
+class OrderRepository(ABC):
+    @abstractmethod
+    async def save(self, order: Order) -> None: ...
+    @abstractmethod
+    async def update(self, order: Order) -> None: ...
+    @abstractmethod
+    async def get_by_id(self, order_id: str) -> Optional[Order]: ...
+    @abstractmethod
+    async def get_pending_orders(self) -> list[Order]: ...
+    @abstractmethod
+    async def get_orders_by_signal(self, signal_id: str) -> list[Order]: ...
+
+
+class PositionRepository(ABC):
+    @abstractmethod
+    async def save(self, position: Position) -> None: ...
+    @abstractmethod
+    async def update(self, position: Position) -> None: ...
+    @abstractmethod
+    async def get_open_positions(self) -> list[Position]: ...
+    @abstractmethod
+    async def get_by_pair(self, pair: CurrencyPair) -> list[Position]: ...
+    @abstractmethod
+    async def get_by_exchange(self, exchange_id: str) -> list[Position]: ...
+
+
+class PortfolioRepository(ABC):
+    @abstractmethod
+    async def save(self, portfolio: Portfolio) -> None: ...
+    @abstractmethod
+    async def get_current(self) -> Portfolio: ...
+    @abstractmethod
+    async def save_snapshot(self, snapshot: PortfolioSnapshot) -> None: ...
+    @abstractmethod
+    async def get_snapshots(self, period: SnapshotPeriod, start: datetime, end: datetime) -> list[PortfolioSnapshot]: ...
+    @abstractmethod
+    async def save_pnl_record(self, record: PnLRecord) -> None: ...
+
+
+class RiskRuleRepository(ABC):
+    @abstractmethod
+    async def get_active_rules(self) -> list[RiskRule]: ...
+    @abstractmethod
+    async def save(self, rule: RiskRule) -> None: ...
+    @abstractmethod
+    async def update(self, rule: RiskRule) -> None: ...
+
+
+class ConfigRepository(ABC):
+    @abstractmethod
+    async def get_trading_config(self) -> TradingConfig: ...
+    @abstractmethod
+    async def save(self, config: TradingConfig) -> None: ...
+    @abstractmethod
+    async def get_exchange_configs(self) -> list[ExchangeConfig]: ...
+    @abstractmethod
+    async def save_exchange_config(self, config: ExchangeConfig) -> None: ...
+
+
+class BacktestResultRepository(ABC):
+    @abstractmethod
+    async def save(self, result: BacktestResult) -> None: ...
+    @abstractmethod
+    async def get_by_id(self, result_id: str) -> Optional[BacktestResult]: ...
+    @abstractmethod
+    async def get_by_strategy(self, strategy_id: str) -> list[BacktestResult]: ...
+
+
+class NotificationRepository(ABC):
+    @abstractmethod
+    async def save(self, notification: Any) -> None: ...
+    @abstractmethod
+    async def get_recent(self, limit: int) -> list[Any]: ...
+    # NOTE: notification は src.domain.entities.notification.Notification エンティティを想定する。
+    # Any 型は循環インポートを避けるための暫定定義。
+
+
+class AuditLogRepository(ABC):
+    @abstractmethod
+    async def save(self, action: str, user: str, result: str, details: dict) -> None: ...
+    @abstractmethod
+    async def get_logs(self, start: datetime, end: datetime) -> list[Any]: ...
+
+
+class ExchangeConfigRepository(ABC):
+    @abstractmethod
+    async def get_all(self) -> list[ExchangeConfig]: ...
+    @abstractmethod
+    async def get_by_id(self, exchange_id: str) -> Optional[ExchangeConfig]: ...
+    @abstractmethod
+    async def save(self, config: ExchangeConfig) -> None: ...

@@ -1,0 +1,122 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+*.cover
+.cache
+
+# Type checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+
+# Environment variables (CRITICAL - contains API keys and secrets)
+.env
+.env.local
+.env.*.local
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+postgres_data/
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Backups
+backups/
+*.backup
+*.bak
+
+# Alembic (keep migrations, ignore __pycache__)
+alembic/__pycache__/
+
+# Docker
+.dockerignore
+
+# System files
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Node.js (for frontend)
+node_modules/
+.next/
+out/
+.nuxt
+.cache
+
+# Build outputs
+dist/
+build/
+
+# Package files
+*.tar.gz
+*.zip
+
+# Coverage reports
+coverage/
+.nyc_output
+
+# API keys and credentials (CRITICAL)
+credentials.json
+api_keys.json
+secrets.yaml
+*.pem
+*.key
+*.crt
+
+# Config overrides (allow .example files)
+config.local.yaml
+config.local.json

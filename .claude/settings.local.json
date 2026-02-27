@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude_ai_Context7__query-docs",
+      "Bash(python -m pytest:*)",
+      "Bash(pip install:*)",
+      "Bash(for dir in src src/domain src/domain/entities src/domain/value_objects src/domain/events src/domain/exceptions src/use_cases src/use_cases/interfaces src/adapters src/adapters/controllers src/adapters/presenters src/adapters/gateways src/frameworks src/frameworks/database src/frameworks/redis src/frameworks/security src/frameworks/indicators src/frameworks/strategies src/frameworks/logging src/frameworks/backup src/config)",
+      "Bash(do touch \"/Users/yusuke_fujiwara/git/crypto-auto-trading/$dir/__init__.py\")",
+      "Bash(done)",
+      "Bash(pip show:*)",
+      "Bash(python:*)",
+      "Bash(.venv/bin/python -m pytest:*)",
+      "Bash(ls:*)",
+      "Bash(python3 -m pytest:*)",
+      "Bash(python3:*)",
+      "Bash(docker info:*)",
+      "Bash(.venv/bin/pip install:*)",
+      "Bash(pyenv versions:*)",
+      "Bash(source:*)",
+      "Bash(wc:*)",
+      "Bash(grep:*)",
+      "Bash(node --version:*)",
+      "Bash(npm:*)",
+      "Bash(node -e:*)",
+      "Bash(npx vitest run)",
+      "Bash(npx vitest run:*)",
+      "Bash(/Users/yusuke_fujiwara/git/crypto-auto-trading/.env.example:*)",
+      "Bash(gh auth status:*)",
+      "Bash(brew list:*)"
+    ],
+    "additionalDirectories": [
+      "/Users/yusuke_fujiwara/git/crypto-auto-trading/src/frameworks/database"
+    ]
+  }
+}

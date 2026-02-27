@@ -1,0 +1,28 @@
+{
+  "featureName": "crypto-auto-trading",
+  "description": "仮想通貨取引を自動で行うことで収益を得るシステムを構築",
+  "createdAt": "2026-02-07T00:00:00.000Z",
+  "updatedAt": "2026-02-15T00:00:00.000Z",
+  "language": "ja",
+  "phase": "tasks-generated",
+  "phases": {
+    "requirements": "generated",
+    "design": "generated",
+    "tasks": "generated",
+    "implementation": "pending"
+  },
+  "approvals": {
+    "requirements": {
+      "generated": true,
+      "approved": true
+    },
+    "design": {
+      "generated": true,
+      "approved": true
+    },
+    "tasks": {
+      "generated": true,
+      "approved": true
+    }
+  }
+}
